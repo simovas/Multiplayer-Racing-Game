@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Závodná hra</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS musí byť PRED script.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <!-- Vlastné štýly -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+
+<body>
+    <h1>Závodná hra pre dvoch hráčov</h1>
+    <p id="statusText">Pripájanie na server...</p>
+
+    <div id="lapForm" style="margin: 1em;">
+        <label for="lapCount">Počet kôl:</label>
+        <input type="number" id="lapCount" min="1" max="10" value="3">
+        <button id="confirmLaps">Potvrdiť</button>
+    </div>
+
+    <div id="timeDisplay">⏱️ 0.0 s</div>
+    <div id="liveStats" class="mt-3" style="font-family: monospace; font-size: 1.1em;"></div>
+    <div id="results"></div>
+
+    <div id="readySection" style="margin: 1em;">
+        <button id="readyButton" class="btn btn-success">Ready</button>
+        <p id="opponentReadyStatus">Protihráč ešte nie je pripravený.</p>
+    </div>
+
+
+
+    <button id="showHelp" class="btn btn-info m-3">Pravidlá hry</button>
+    
+    <!-- ✅ Modal pre pravidlá -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content" style="color: black;">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="helpModalLabel">Vitajte v zavodnej multiplayer hre!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Hráč1 a Hráč2 stlačia Ready button. Ak su obaja pripravení tak Hráč1 potvrdi počet kôl a začína hra!</p>
+                    <ul>
+                        <li>Ovládanie auta: <strong>šipkami</strong> <br> (← vlavo ↑ dopredu → vpravo ↓ dozadu)</li>
+                        <li>Ak <strong>vyjdeš mimo trate</strong>, prídeš o <strong>1 kolo,  </strong>a máš 2 sekundy, aby si sa dostal na trať, aby si neprišiel o ďalšie.</li>
+                        <li>Ak <strong>narazíš do súpera</strong>, dostaneš <strong>+20 sekúnd ako penalizáciu</strong></li>
+                    </ul>
+                    <p>Hráč, ktorý prejde všetky kolá ako prvý, vyhráva!</p>
+                    <p>Veľa šťastia!</p>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zavrieť</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ✅ Bootstrap Modal -->
+    <div class="modal fade" id="raceModal" tabindex="-1" aria-labelledby="raceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="raceModalLabel">🏁 Preteky ukončené!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavrieť"></button>
+                </div>
+                <div class="modal-body"  style="color: black;">
+                    <p id="raceSummary">Obaja hráči dokončili všetky kolá!</p>
+                    <div id="resultsModal" class="mt-3" style="color: black;"></div> <!-- ⚠️ nový kontajner pre výsledky -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zavrieť</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+    <!-- Vlastné skripty -->
+    <script src="main.js"></script>
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
